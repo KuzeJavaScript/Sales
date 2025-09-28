@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Pribadi - Putra5X</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(270deg, #4a4a4a, #6e6e6e, #8a8a8a, #b0b0b0);
+      background-size: 800% 800%;
+      animation: gradientBG 20s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .container {
+      background: rgba(30,30,30,0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 28px;
+      width: 92%;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      animation: fadeIn 1.2s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ccc;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+    .avatar:hover { transform: scale(1.05) rotate(3deg); }
+    h1 { margin: 0 0 8px; font-size: 26px; font-weight: bold; color: #f0f0f0; }
+    p { margin: 0 0 18px; font-size: 15px; opacity: 0.85; }
+    .btn {
+      display: block;
+      margin: 10px auto;
+      padding: 12px;
+      border-radius: 12px;
+      background: #666666;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s, background 0.3s;
+      width: 80%;
+    }
+    .btn:hover { background: #888888; transform: scale(1.05); }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .product {
+      background: rgba(80,80,80,0.15);
+      padding: 16px;
+      border-radius: 14px;
+      text-align: left;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .product:hover { transform: translateY(-5px); background: rgba(100,100,100,0.25); }
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #555555;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .controls button:hover { background: #777777; transform: scale(1.08); }
+    footer {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img id="avatarImg" class="avatar" src="" alt="Foto Profil">
+    <h1 id="name">Putra5X</h1>
+    <p id="about">Halo! Saya seorang developer yang mengembangkan script bernama demon hunter ini adalah website pribadi saya</p>
+
+    <a class="btn" href="https://t.me/Putra5X" target="_blank">Akun Telegram</a>
+    <a class="btn" href="https://t.me/PutraIsDev" target="_blank">Channel / Support</a>
+
+    <h2>Produk & Jasa</h2>
+    <div class="products">
+      <div class="product">
+        <h3>Website Personal</h3>
+        <p>Jasa pembuatan website pribadi dengan desain modern dan responsif.</p>
+      </div>
+      <div class="product">
+        <h3>Bot Telegram</h3>
+        <p>Menyediakan bot Telegram custom sesuai kebutuhan Bug WhatsApp dan lain lain.</p>
+      </div>
+      <div class="product">
+        <h3>Branding Digital</h3>
+        <p>Layanan desain logo, identitas brand, dan strategi media sosial.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playBtn">Play</button>
+      <button id="nextBtn">Next</button>
+      <button id="muteBtn">Mute</button>
+    </div>
+
+    <footer>🌐 Website ini dibuat oleh CEO Putra5X</footer>
+  </div>
+
+  <audio id="player" preload="auto"></audio>
+
+  <script>
+    const PROFILE = {
+      name: "Putra5X",
+      about: "Halo! guwe putra si paling tamvan dan pemberian kalau anda butuh apa apa kebutuhan bug atau base dan lain lain jangan segan untuk mengubungi admin tamvan ya.",
+      avatar: "https://files.catbox.moe/v4cq1g.png"
+    };
+
+    const MUSIC = [
+      "https://docs.google.com/uc?export=download&id=1bDIhHIBQ97d8x3g_LzqYy2xee4NHN9Ey",
+      "https://docs.google.com/uc?export=download&id=1bDIhHIBQ97d8x3g_LzqYy2xee4NHN9Ey",
+      "https://docs.google.com/uc?export=download&id=1bDIhHIBQ97d8x3g_LzqYy2xee4NHN9Ey"
+    ];
+
+    document.getElementById("name").textContent = PROFILE.name;
+    document.getElementById("about").textContent = PROFILE.about;
+    document.getElementById("avatarImg").src = PROFILE.avatar;
+
+    const player = document.getElementById("player");
+    const playBtn = document.getElementById("playBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const muteBtn = document.getElementById("muteBtn");
+
+    let current = -1;
+    let isMuted = false;
+
+    function playIndex(i) {
+      current = i;
+      player.src = MUSIC[i];
+      player.play().catch(()=>{});
+      playBtn.textContent = "Pause";
+    }
+
+    function playRandom() {
+      const idx = Math.floor(Math.random() * MUSIC.length);
+      playIndex(idx);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (!player.src) {
+        playRandom();
+      } else if (player.paused) {
+        player.play();
+        playBtn.textContent = "Pause";
+      } else {
+        player.pause();
+        playBtn.textContent = "Play";
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const next = (current + 1) % MUSIC.length;
+      playIndex(next);
+    });
+
+    muteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      player.muted = isMuted;
+      muteBtn.textContent = isMuted ? "🔇 Muted" : "🔈 Mute";
+    });
+
+    player.addEventListener("ended", playRandom);
+    window.addEventListener("load", playRandom);
+  </script>
+</body>
+</html>
